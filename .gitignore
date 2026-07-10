@@ -1,0 +1,31 @@
+# Playwright persistent browser profile — contains cookies/session data
+# (including Cloudflare cf_clearance), not something to commit.
+browser_profile/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Playwright
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Environment / secrets
+.env
+.env.*
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Claude Code local settings (machine-specific, not for sharing)
+.claude/settings.local.json
