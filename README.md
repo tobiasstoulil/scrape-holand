@@ -14,7 +14,11 @@ Cloudflare Turnstile, instead of trying to fake the underlying AJAX call.
 - A display. `HEADLESS` must stay `False` — Cloudflare Turnstile reliably
   fails/flags the browser in headless mode. On a headless server you'd need
   a virtual display (e.g. Xvfb).
-- A Discord webhook URL to notify (Server Settings → Integrations → Webhooks)
+
+Notifications go to the shared Discord webhook hardcoded as
+`DISCORD_WEBHOOK_URL` near the top of `index.py` — everyone running this
+script posts to the same channel. If you want your own channel instead,
+just replace that URL.
 
 ## Setup
 
@@ -26,10 +30,6 @@ source .venv/bin/activate       # macOS/Linux
 
 # 2. Install dependencies
 pip install -r requirements.txt
-
-# 3. Set your Discord webhook URL (required — the script exits without it)
-$env:DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/..."   # PowerShell
-export DISCORD_WEBHOOK_URL="https://discord.com/api/webhooks/..."   # bash
 ```
 
 ## Running

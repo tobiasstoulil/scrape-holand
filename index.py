@@ -30,8 +30,6 @@ server) since HEADLESS must stay False.
 
 import asyncio
 import json
-import os
-import sys
 from datetime import datetime, timezone
 
 from playwright.async_api import async_playwright, TimeoutError as PWTimeoutError
@@ -56,7 +54,7 @@ SITES = [
     },
 ]
 
-DISCORD_WEBHOOK_URL = os.environ.get("DISCORD_WEBHOOK_URL", "")
+DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1521859253369962786/HQQnxzVNXUk1rvc1fAdEeKKdT3s83PZtfvyFxmvmqoPR_t0s9T7fPZgIqn5FFdEJFCrJ"
 
 POLL_INTERVAL_SECONDS = 30  # 30 seconds, between full sweeps of all sites
 HEADLESS = False  # keep False — Turnstile is likely to fail in headless mode
@@ -452,10 +450,4 @@ async def main() -> None:
 
 
 if __name__ == "__main__":
-    if not DISCORD_WEBHOOK_URL:
-        sys.exit(
-            "DISCORD_WEBHOOK_URL is not set. Set it as an environment variable before running, e.g.:\n"
-            "  (PowerShell) $env:DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/...'\n"
-            "  (bash)       export DISCORD_WEBHOOK_URL='https://discord.com/api/webhooks/...'"
-        )
     asyncio.run(main())
